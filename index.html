@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1a1446" />
+  <title>Fun with GK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="sky" aria-hidden="true"></div>
+
+  <!-- ============ HOME ============ -->
+  <main id="screen-home" class="screen is-active">
+    <header class="hero">
+      <div class="logo" aria-hidden="true">🌍</div>
+      <h1>Fun <span>with</span> GK</h1>
+      <p class="tagline">Bite-sized general knowledge games</p>
+    </header>
+
+    <section class="game-grid" aria-label="Games">
+      <button class="game-card game-card--flags" data-go="setup">
+        <span class="game-card__icon">🏳️</span>
+        <span class="game-card__title">Flag Test</span>
+        <span class="game-card__desc">197 flags. 8 seconds each. How many do you know?</span>
+        <span class="game-card__cta">Play ▶</span>
+      </button>
+      <div class="game-card is-locked" aria-disabled="true">
+        <span class="game-card__icon">🏛️</span>
+        <span class="game-card__title">Capitals</span>
+        <span class="game-card__desc">Coming soon</span>
+      </div>
+      <div class="game-card is-locked" aria-disabled="true">
+        <span class="game-card__icon">🗺️</span>
+        <span class="game-card__title">Map Hunt</span>
+        <span class="game-card__desc">Coming soon</span>
+      </div>
+    </section>
+
+    <footer class="foot">v<span id="app-version"></span></footer>
+  </main>
+
+  <!-- ============ FLAG TEST · SETUP ============ -->
+  <main id="screen-setup" class="screen">
+    <div class="topbar">
+      <button class="icon-btn" data-go="home" aria-label="Back to home">←</button>
+      <h2>Flag Test</h2>
+      <span></span>
+    </div>
+
+    <div class="panel">
+      <h3>Pick a region</h3>
+      <div class="chips" id="region-chips" role="radiogroup" aria-label="Region"></div>
+
+      <h3>Options</h3>
+      <label class="toggle">
+        <input type="checkbox" id="opt-auto" />
+        <span class="toggle__track"><span class="toggle__thumb"></span></span>
+        <span>Auto-next after the answer</span>
+      </label>
+
+      <p class="rules">⏱️ Each flag gets <b>8 seconds</b>. When time is up, the answer is revealed.</p>
+
+      <button class="big-btn" id="btn-start">Start <span id="start-count"></span></button>
+    </div>
+  </main>
+
+  <!-- ============ FLAG TEST · PLAY ============ -->
+  <main id="screen-play" class="screen">
+    <div class="topbar">
+      <button class="icon-btn" id="btn-quit" aria-label="Quit to setup">✕</button>
+      <div class="progress" aria-live="polite">
+        <span id="progress-text">1 / 197</span>
+        <div class="progress__bar"><div class="progress__fill" id="progress-fill"></div></div>
+      </div>
+      <button class="icon-btn" id="btn-pause" aria-label="Pause">❚❚</button>
+    </div>
+
+    <section class="stage">
+      <div class="timer" id="timer" role="timer" aria-label="Time left">
+        <svg viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="timer__bg" cx="60" cy="60" r="52" />
+          <circle class="timer__ring" id="timer-ring" cx="60" cy="60" r="52" />
+        </svg>
+        <span class="timer__num" id="timer-num">8</span>
+      </div>
+
+      <div class="flag-card" id="flag-card">
+        <img id="flag-img" alt="Flag to guess" draggable="false" />
+        <div class="paused-overlay" id="paused-overlay">Paused</div>
+      </div>
+
+      <div class="answer" id="answer" aria-live="assertive">
+        <div class="answer__name" id="answer-name"></div>
+        <div class="answer__facts">
+          <span class="fact" id="answer-continent"></span>
+          <span class="fact" id="answer-capital"></span>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="big-btn big-btn--ghost" id="btn-reveal">Show answer</button>
+        <button class="big-btn" id="btn-next">Next ▶</button>
+      </div>
+      <div class="auto-bar" id="auto-bar"><div class="auto-bar__fill" id="auto-fill"></div></div>
+      <p class="hint">Space = show / next · P = pause</p>
+    </section>
+  </main>
+
+  <!-- ============ FLAG TEST · DONE ============ -->
+  <main id="screen-done" class="screen">
+    <div class="panel panel--center">
+      <div class="trophy" aria-hidden="true">🏆</div>
+      <h2>Round complete!</h2>
+      <p id="done-text"></p>
+      <button class="big-btn" id="btn-again">Play again</button>
+      <button class="big-btn big-btn--ghost" data-go="home">Home</button>
+    </div>
+  </main>
+
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+
+  <script src="js/countries.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
