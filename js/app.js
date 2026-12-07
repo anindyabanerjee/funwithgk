@@ -6,7 +6,7 @@
 (function () {
   "use strict";
 
-  const VERSION = "0.1.0";
+  const VERSION = "1.0.0";
   const ROUND_SECONDS = 8;
   const AUTO_NEXT_MS = 3000;
   const STORE_KEY = "funwithgk.flagtest.settings";

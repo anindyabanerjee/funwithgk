@@ -4,7 +4,7 @@ A small gamification app for general knowledge: flags, capitals and more.
 
 ## Games
 
-### 🏳️ Flag Test (v0.1.0)
+### 🏳️ Flag Test (v1.0.0)
 - 197 flags: the 193 UN member states, plus Vatican City, Palestine, Kosovo and Taiwan.
 - One flag at a time with an **8-second** countdown ring. When time runs out, the answer is revealed with its continent and capital.
 - Pick a region (All, Africa, Asia, Europe, North America, South America, Oceania). The deck is shuffled with no repeats.
