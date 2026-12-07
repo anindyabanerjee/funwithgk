@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark, title-less theme; the window background matches the game so there is no white flash on launch. -->
+    <style name="AppTheme" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/night</item>
+        <item name="android:colorPrimaryDark">@color/night</item>
+        <item name="android:colorAccent">#FFFFD23F</item>
+    </style>
+</resources>

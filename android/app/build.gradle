@@ -1,0 +1,44 @@
+plugins {
+    id "com.android.application"
+}
+
+// One codebase: the web game in the repository root is copied into the APK at build time.
+def webRoot = rootProject.projectDir.parentFile
+def webOut = layout.buildDirectory.dir("generated/web-assets")
+
+def copyWebAssets = tasks.register("copyWebAssets", Copy) {
+    from(webRoot) {
+        include "index.html", "css/**", "js/**", "assets/**"
+    }
+    into webOut.map { it.dir("www") }
+}
+
+android {
+    namespace "com.funwithgk.app"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.funwithgk.app"
+        minSdk 21
+        targetSdk 35
+        versionCode 1
+        versionName "1.0.0"
+    }
+
+    sourceSets {
+        main.assets.srcDirs += webOut
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
+tasks.named("preBuild") { dependsOn copyWebAssets }

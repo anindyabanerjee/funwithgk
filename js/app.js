@@ -238,6 +238,21 @@
     }
   });
 
+  /* ---------------- native app bridge ----------------
+     Called by the Android wrapper (android/…/MainActivity.java). */
+  const activeScreen = () => document.querySelector(".screen.is-active").id.replace("screen-", "");
+  window.FunGK = {
+    // Hardware back button. Returns true if handled, false to let the app close.
+    back() {
+      const s = activeScreen();
+      if (s === "play") { stopGame(); renderSetup(); show("setup"); return true; }
+      if (s === "setup" || s === "done") { stopGame(); show("home"); return true; }
+      return false;
+    },
+    // App sent to background: freeze the clock so the round stays fair.
+    pause() { if (activeScreen() === "play") setPaused(true); },
+  };
+
   /* ---------------- confetti ---------------- */
   function confetti() {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
